@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies (85% Claro Quente / 15% Espresso) */
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-linen: #F2ECE3;
+  --bg-espresso: #1C1917;
+
+  /* Bordas */
+  --border-subtle: #E5DDD2;
+  --border-strong: #CFC3B4;
+
+  /* Tintas */
+  --ink-primary: #1F1D1A;
+  --ink-secondary: #5C554D;
+  --ink-muted: #756C62;
+  --ink-on-dark: #FAF7F2;
+  --ink-on-dark-muted: #C9BFB2;
+
+  /* Acentos da Marca */
+  --accent-terracotta: #C85A44;
+  --accent-terracotta-hover: #B04A36;
+  --accent-terracotta-soft: #F9EBE7;
+  --accent-sage: #5E7146;
+  --accent-sage-soft: #E7EDE0;
+
+  /* Semânticas */
+  --semantic-success: #2F7D4E;
+  --semantic-success-soft: #E6F4EC;
+  --semantic-warn: #B46D1B;
+  --semantic-error: #B93838;
+
+  /* Movimento (Soft & Fluid) */
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-in: 320ms;
+  --dur-out: 200ms;
+
+  /* Sombras Quentes */
+  --shadow-soft: 0 8px 24px rgba(31, 29, 26, 0.06);
+  --shadow-float: 0 20px 48px rgba(31, 29, 26, 0.14);
+
+  accent-color: var(--accent-terracotta);
+  scrollbar-color: var(--border-strong) var(--bg-linen);
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-linen: var(--bg-linen);
+  --color-espresso: var(--bg-espresso);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-hover: var(--accent-terracotta-hover);
+  --color-terracotta-soft: var(--accent-terracotta-soft);
+  --color-sage: var(--accent-sage);
+  --color-sage-soft: var(--accent-sage-soft);
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+/* Auto-spinning reviews carousel (compositor transform + reduced-motion safe) */
+@keyframes reviews-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.reviews-marquee-viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.reviews-marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reviews-marquee-viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 5%,
+      black 95%,
+      transparent 100%
+    );
+  }
+
+  .reviews-marquee-track {
+    animation: reviews-marquee 42s linear infinite;
+    will-change: transform;
+  }
+
+  .reviews-marquee-viewport:hover .reviews-marquee-track,
+  .reviews-marquee-viewport:focus-within .reviews-marquee-track,
+  .reviews-marquee-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+}
+
+/* Progressive scroll-driven entry animations (Soft & Fluid) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: reveal-up auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

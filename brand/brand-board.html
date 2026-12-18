@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Prancha de Marca | UNA inglês online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @layer reset, base, layout, components, utilities;
+
+    @layer reset {
+      html {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      *, *::before, *::after {
+        box-sizing: inherit;
+      }
+      body, h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+        margin: 0;
+      }
+      button, input, select {
+        font: inherit;
+        color: inherit;
+      }
+      img, svg {
+        display: block;
+        max-inline-size: 100%;
+      }
+    }
+
+    @layer base {
+      :root {
+        color-scheme: light;
+
+        /* Superfícies (85% Claro Quente / 15% Espresso) */
+        --bg-canvas: #FAF7F2;
+        --bg-surface: #FFFFFF;
+        --bg-linen: #F2ECE3;
+        --bg-espresso: #1C1917;
+
+        /* Bordas */
+        --border-subtle: #E5DDD2;
+        --border-strong: #CFC3B4;
+
+        /* Tintas */
+        --ink-primary: #1F1D1A;
+        --ink-secondary: #5C554D;
+        --ink-muted: #756C62;
+        --ink-on-dark: #FAF7F2;
+        --ink-on-dark-muted: #C9BFB2;
+
+        /* Acentos da Marca */
+        --accent-terracotta: #C85A44;
+        --accent-terracotta-hover: #B04A36;
+        --accent-terracotta-soft: #F9EBE7;
+        --accent-sage: #5E7146;
+        --accent-sage-soft: #E7EDE0;
+
+        /* Semânticas */
+        --semantic-success: #2F7D4E;
+        --semantic-success-soft: #E6F4EC;
+        --semantic-warn: #B46D1B;
+        --semantic-warn-soft: #FDF3E4;
+        --semantic-error: #B93838;
+        --semantic-error-soft: #FCEAEA;
+
+        /* Tipografia */
+        --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+        --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+        /* Raios & Sombras */
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+
+        --shadow-soft: 0 8px 24px rgba(31, 29, 26, 0.06);
+        --shadow-float: 0 20px 48px rgba(31, 29, 26, 0.14);
+
+        /* Movimento (Soft & Fluid) */
+        --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+        --dur-in: 320ms;
+        --dur-out: 200ms;
+
+        accent-color: var(--accent-terracotta);
+        scrollbar-color: var(--border-strong) var(--bg-linen);
+      }
+
+      ::selection {
+        background: var(--accent-terracotta-soft);
+        color: var(--ink-primary);
+      }
+
+      body {
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        min-block-size: 100dvh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      :where(a:any-link, button, input, select, [tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--accent-terracotta);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    }
+
+    @layer layout {
+      .skip-link {
+        position: fixed;
+        inset-block-start: -100px;
+        inset-inline-start: 16px;
+        z-index: 200;
+        background: var(--accent-terracotta);
+        color: var(--ink-on-dark);
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: var(--radius-pill);
+        text-decoration: none;
+      }
+      .skip-link:focus {
+        inset-block-start: 16px;
+      }
+
+      .shell {
+        max-inline-size: 1180px;
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+
+      .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 50;
+        background: rgba(250, 247, 242, 0.92);
+        backdrop-filter: blur(10px);
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 14px;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        gap: 6px;
+      }
+
+      .nav-list a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 36px;
+        padding: 6px 12px;
+        border-radius: var(--radius-pill);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        text-decoration: none;
+        transition: background-color 220ms var(--ease-fluid), color 220ms var(--ease-fluid);
+      }
+
+      .nav-list a:hover {
+        background: var(--bg-linen);
+        color: var(--ink-primary);
+      }
+
+      .hero-banner {
+        padding-block: 56px 40px;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 28px;
+        align-items: end;
+      }
+
+      @media (min-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1.4fr 0.9fr;
+        }
+      }
+
+      .board-section {
+        padding-block: 56px;
+        border-block-end: 1px solid var(--border-subtle);
+        scroll-margin-top: 84px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-block-end: 28px;
+      }
+
+      .section-eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent-sage);
+        margin-block-end: 6px;
+      }
+
+      .section-title {
+        font-size: clamp(1.65rem, 3vw, 2.25rem);
+        font-weight: 800;
+        color: var(--ink-primary);
+      }
+
+      .section-desc {
+        max-inline-size: 62ch;
+        color: var(--ink-secondary);
+        font-size: 0.975rem;
+        margin-block-start: 8px;
+      }
+
+      .grid-2 {
+        display: grid;
+        gap: 20px;
+      }
+      @media (min-width: 780px) {
+        .grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .grid-3 {
+        display: grid;
+        gap: 20px;
+      }
+      @media (min-width: 860px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .site-footer {
+        color-scheme: dark;
+        background: var(--bg-espresso);
+        color: var(--ink-on-dark);
+        padding-block: 44px;
+        margin-block-start: 24px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+    }
+
+    @layer components {
+      /* Pills & Badges */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .pill-sage {
+        background: var(--accent-sage-soft);
+        color: var(--accent-sage);
+      }
+      .pill-terracotta {
+        background: var(--accent-terracotta-soft);
+        color: var(--accent-terracotta-hover);
+      }
+      .pill-linen {
+        background: var(--bg-linen);
+        color: var(--ink-secondary);
+      }
+      .pill-dark {
+        background: rgba(250, 247, 242, 0.12);
+        color: var(--ink-on-dark);
+      }
+
+      /* Surface Cards */
+      .card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .card-linen {
+        background: var(--bg-linen);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 24px;
+      }
+
+      .card-espresso {
+        color-scheme: dark;
+        background: var(--bg-espresso);
+        color: var(--ink-on-dark);
+        border: 1px solid rgba(250, 247, 242, 0.14);
+        border-radius: var(--radius-md);
+        padding: 24px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-block-size: 44px;
+        padding: 10px 22px;
+        border-radius: var(--radius-pill);
+        font-size: 0.925rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition:
+          background-color 220ms var(--ease-fluid),
+          border-color 220ms var(--ease-fluid),
+          color 220ms var(--ease-fluid),
+          transform 220ms var(--ease-fluid);
+      }
+
+      .btn-primary {
+        background: var(--accent-terracotta);
+        color: var(--ink-on-dark);
+      }
+      .btn-primary:hover {
+        background: var(--accent-terracotta-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+      }
+      .btn-secondary:hover {
+        background: var(--bg-linen);
+        border-color: var(--ink-muted);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--accent-terracotta-hover);
+        padding-inline: 14px;
+      }
+      .btn-ghost:hover {
+        background: var(--accent-terracotta-soft);
+      }
+
+      /* Meta Summary Box */
+      .meta-list {
+        display: grid;
+        gap: 10px;
+        font-size: 0.875rem;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block-end: 8px;
+        border-block-end: 1px dashed var(--border-subtle);
+      }
+      .meta-row:last-child {
+        border-block-end: 0;
+        padding-block-end: 0;
+      }
+      .meta-key {
+        color: var(--ink-muted);
+      }
+      .meta-val {
+        font-weight: 600;
+        color: var(--ink-primary);
+        text-align: end;
+      }
+
+      /* Logo Showcase */
+      .logo-stage {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        min-block-size: 180px;
+      }
+      .logo-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 12px;
+      }
+      .monogram-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+        padding-block: 8px;
+      }
+      .monogram-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Color Ratio Bar */
+      .ratio-bar {
+        display: flex;
+        block-size: 16px;
+        border-radius: var(--radius-pill);
+        overflow: hidden;
+        border: 1px solid var(--border-subtle);
+        margin-block: 14px 10px;
+      }
+      .ratio-light { inline-size: 85%; background: linear-gradient(90deg, #FAF7F2 0%, #FFFFFF 55%, #F2ECE3 100%); }
+      .ratio-dark { inline-size: 15%; background: #1C1917; }
+
+      /* Swatches */
+      .swatch-group-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-block: 24px 12px;
+        color: var(--ink-primary);
+      }
+
+      .swatch-grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      }
+
+      .swatch-btn {
+        display: flex;
+        flex-direction: column;
+        text-align: start;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 10px;
+        cursor: pointer;
+        transition: transform 220ms var(--ease-fluid), border-color 220ms var(--ease-fluid), box-shadow 220ms var(--ease-fluid);
+      }
+      .swatch-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .swatch-chip {
+        inline-size: 100%;
+        block-size: 74px;
+        border-radius: 10px;
+        border: 1px solid rgba(31, 29, 26, 0.1);
+        margin-block-end: 10px;
+        forced-color-adjust: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 8px 10px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      .swatch-name {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+      .swatch-token {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        color: var(--ink-muted);
+        margin-block: 2px 4px;
+      }
+      .swatch-role {
+        font-size: 0.78rem;
+        color: var(--ink-secondary);
+        line-height: 1.4;
+      }
+
+      /* Typography Specimens */
+      .type-row {
+        display: grid;
+        gap: 12px;
+        padding-block: 18px;
+        border-block-end: 1px solid var(--border-subtle);
+        align-items: baseline;
+      }
+      .type-row:last-child {
+        border-block-end: 0;
+        padding-block-end: 0;
+      }
+      @media (min-width: 720px) {
+        .type-row {
+          grid-template-columns: 200px 1fr;
+        }
+      }
+      .type-meta {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+      .type-meta strong {
+        display: block;
+        color: var(--ink-primary);
+        font-size: 0.85rem;
+        margin-block-end: 2px;
+      }
+
+      /* Web UI Kit */
+      .program-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+      }
+      .program-media {
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(135deg, #F2ECE3 0%, #E7EDE0 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .program-media img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: 50% 22%;
+      }
+      .program-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* Forms */
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-block-end: 14px;
+      }
+      .field-label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+      .field-hint {
+        font-size: 0.76rem;
+        color: var(--ink-muted);
+      }
+      .field-input {
+        inline-size: 100%;
+        min-block-size: 44px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border-subtle);
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        transition: border-color 200ms var(--ease-fluid), background-color 200ms var(--ease-fluid);
+      }
+      .field-input::placeholder {
+        color: var(--ink-muted);
+      }
+      .field-input:focus {
+        border-color: var(--accent-terracotta);
+        background: var(--bg-surface);
+      }
+      .field-input:user-invalid {
+        border-color: var(--semantic-error);
+      }
+      .field-input:user-valid {
+        border-color: var(--semantic-success);
+      }
+
+      /* Social Templates */
+      .social-grid {
+        display: grid;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (min-width: 920px) {
+        .social-grid {
+          grid-template-columns: 1fr 1fr 0.78fr;
+        }
+      }
+
+      .ig-frame {
+        border-radius: 20px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .ig-4x5 {
+        aspect-ratio: 4 / 5;
+        background: var(--bg-canvas);
+        padding: 26px;
+      }
+
+      .ig-9x16 {
+        aspect-ratio: 9 / 16;
+        background: var(--bg-espresso);
+        color: var(--ink-on-dark);
+        color-scheme: dark;
+      }
+
+      .ig-reels-bg {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+        opacity: 0.72;
+      }
+
+      .ig-reels-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(28, 25, 23, 0.25) 0%, rgba(28, 25, 23, 0.15) 35%, rgba(28, 25, 23, 0.86) 100%);
+      }
+
+      .ig-reels-content {
+        position: relative;
+        z-index: 1;
+        block-size: 100%;
+        padding: 24px 20px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .tip-box {
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 0.86rem;
+        border: 1px solid transparent;
+      }
+      .tip-avoid {
+        background: var(--semantic-error-soft);
+        border-color: rgba(185, 56, 56, 0.25);
+        color: #7D2323;
+      }
+      .tip-good {
+        background: var(--accent-sage-soft);
+        border-color: rgba(94, 113, 70, 0.28);
+        color: #3A4929;
+      }
+
+      /* Student Materials */
+      .materials-grid {
+        display: grid;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (min-width: 920px) {
+        .materials-grid {
+          grid-template-columns: 0.92fr 1.18fr;
+        }
+      }
+
+      .a4-sheet {
+        background: #FFFFFF;
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        box-shadow: var(--shadow-soft);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .a4-table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+      }
+      .a4-table th, .a4-table td {
+        text-align: start;
+        padding: 8px 10px;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+      .a4-table th {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        background: var(--bg-canvas);
+      }
+
+      .write-line {
+        block-size: 24px;
+        border-block-end: 1.5px dotted var(--border-strong);
+      }
+
+      .slide-16x9 {
+        aspect-ratio: 16 / 9;
+        background: var(--bg-canvas);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        box-shadow: var(--shadow-soft);
+        padding: 28px 30px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .camera-safe-box {
+        position: absolute;
+        inset-block-start: 16px;
+        inset-inline-end: 16px;
+        inline-size: 132px;
+        block-size: 76px;
+        border: 1.5px dashed var(--border-strong);
+        border-radius: 12px;
+        background: rgba(242, 236, 227, 0.55);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        padding: 6px;
+      }
+
+      /* Motion Playground */
+      .motion-stage {
+        background: var(--bg-linen);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        min-block-size: 170px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .motion-demo-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        box-shadow: var(--shadow-soft);
+        inline-size: 100%;
+        transition:
+          opacity var(--dur-in) var(--ease-fluid),
+          transform var(--dur-in) var(--ease-fluid);
+      }
+      .motion-demo-card.is-hidden {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity var(--dur-out) var(--ease-exit),
+          transform var(--dur-out) var(--ease-exit);
+      }
+
+      /* Native Dialog */
+      dialog.una-dialog {
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        inline-size: min(92vw, 460px);
+        box-shadow: var(--shadow-float);
+      }
+      dialog.una-dialog::backdrop {
+        background: rgba(28, 25, 23, 0.45);
+        backdrop-filter: blur(4px);
+      }
+      .dialog-inner {
+        padding: 26px;
+      }
+
+      /* Toast Announcer */
+      .toast {
+        position: fixed;
+        inset-block-end: 24px;
+        inset-inline-end: 24px;
+        z-index: 150;
+        background: var(--bg-espresso);
+        color: var(--ink-on-dark);
+        padding: 12px 18px;
+        border-radius: var(--radius-pill);
+        font-size: 0.86rem;
+        font-weight: 500;
+        box-shadow: var(--shadow-float);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 220ms var(--ease-fluid), transform 220ms var(--ease-fluid);
+      }
+      .toast.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (forced-colors: active) {
+        .card, .card-linen, .card-espresso, .swatch-btn, .program-card, .ig-frame, .a4-sheet, .slide-16x9 {
+          border: 1px solid CanvasText;
+        }
+        .btn-primary, .btn-secondary {
+          border: 2px solid ButtonText;
+        }
+      }
+    }
+
+    @layer utilities {
+      .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+      .stack-md { display: flex; flex-direction: column; gap: 16px; }
+      .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .muted { color: var(--ink-secondary); }
+      .micro { font-size: 0.78rem; color: var(--ink-muted); }
+      .caption-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin-block-end: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#conteudo-principal" aria-label="UNA inglês online, início" style="text-decoration: none; display: inline-flex; align-items: center; gap: 12px;">
+        <svg aria-hidden="true" viewBox="0 0 96 96" width="38" height="38">
+          <rect width="96" height="96" rx="24" fill="#C85A44" />
+          <path d="M29 27v24.5C29 63.1 37.3 71 48 71s19-7.9 19-19.5V27h-9.8v24.2c0 6.1-3.9 10.2-9.2 10.2s-9.2-4.1-9.2-10.2V27H29Z" fill="#FAF7F2" />
+          <circle cx="71.5" cy="24.5" r="5.5" fill="#F2ECE3" />
+        </svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.05;">
+          <span style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink-primary);">UNA<span style="color: var(--accent-terracotta);">.</span></span>
+          <span style="font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; color: var(--ink-secondary);">inglês online</span>
+        </span>
+      </a>
+
+      <nav aria-label="Seções do guia de marca">
+        <ul class="nav-list">
+          <li><a href="#identidade">Logotipo</a></li>
+          <li><a href="#cores">Cores</a></li>
+          <li><a href="#tipografia">Tipografia</a></li>
+          <li><a href="#web-ui">Web UI</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#materiais">Materiais</a></li>
+          <li><a href="#movimento">Movimento &amp; Voz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-banner">
+      <div class="shell hero-grid">
+        <div>
+          <div class="row-wrap" style="margin-block-end: 14px;">
+            <span class="pill pill-sage">Sistema de Design de Marca (v1.0)</span>
+            <span class="pill pill-terracotta">Estúdio Acolhedor (Light-First)</span>
+          </div>
+          <h1 id="conteudo-principal" tabindex="-1" style="font-size: clamp(2.25rem, 4.6vw, 3.5rem); font-weight: 800; color: var(--ink-primary);">
+            UNA inglês online
+          </h1>
+          <p style="font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 600; color: var(--accent-terracotta-hover); margin-block-start: 10px;">
+            Inglês real, com confiança.
+          </p>
+          <p class="section-desc" style="margin-block-start: 14px;">
+            Guia visual interativo para o site, redes sociais e materiais de aula da <strong>UNA inglês online</strong> (por <strong>Bruna Tioma</strong>). Clique em qualquer cor abaixo para copiar o código hexadecimal.
+          </p>
+        </div>
+
+        <aside class="card-linen" aria-label="Resumo da marca">
+          <div class="meta-list">
+            <div class="meta-row"><span class="meta-key">Arquitetura</span><span class="meta-val">UNA (por Bruna Tioma)</span></div>
+            <div class="meta-row"><span class="meta-key">Público</span><span class="meta-val">Adultos brasileiros (ao vivo)</span></div>
+            <div class="meta-row"><span class="meta-key">Tipografia</span><span class="meta-val">Bricolage Grotesque + Inter</span></div>
+            <div class="meta-row"><span class="meta-key">Handle / Site</span><span class="meta-val">@unainglesonline</span></div>
+            <div class="meta-row"><span class="meta-key">Acento em inglês</span><span class="meta-val" lang="en">Speak with confidence</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01. LOGOTIPO & MONOGRAMA -->
+    <section id="identidade" class="board-section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">01 / Identidade Visual</p>
+            <h2 class="section-title">Logotipo &amp; Monograma</h2>
+            <p class="section-desc">
+              Wordmark limpo em <strong>Bricolage Grotesque</strong> acompanhado do monograma <strong>U + ponto terracota</strong>, símbolo de voz, conexão um-a-um e unidade (<em>Br<strong>una</strong></em>).
+            </p>
+          </div>
+          <span class="pill pill-linen">Arquivos em brand/logos/*.svg</span>
+        </div>
+
+        <div class="grid-2" style="margin-block-end: 20px;">
+          <div class="card logo-stage">
+            <span class="caption-label">Lockup Principal (Fundo Claro)</span>
+            <div class="logo-preview">
+              <img src="logos/una-lockup-light.svg" alt="Logotipo UNA inglês online em fundo claro" width="300" height="70">
+            </div>
+            <p class="micro">Uso padrão em site, capas de carrossel, slides 16:9 e cabeçalhos de apostila A4.</p>
+          </div>
+
+          <div class="card-espresso logo-stage">
+            <span class="caption-label" style="color: var(--ink-on-dark-muted);">Lockup Reverso (Fundo Espresso)</span>
+            <div class="logo-preview">
+              <img src="logos/una-lockup-dark.svg" alt="Logotipo UNA inglês online em fundo escuro espresso" width="300" height="70">
+            </div>
+            <p class="micro" style="color: var(--ink-on-dark-muted);">Uso restrito (~15%) em rodapé do site e cards escuros de contraste no Instagram.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="caption-label">Monogramas (Favicon, Avatar Instagram/WhatsApp &amp; Marca de Apostila)</span>
+          <div class="monogram-row">
+            <div class="monogram-item">
+              <img src="logos/una-monogram-terracotta.svg" alt="Monograma UNA Terracota" width="76" height="76">
+              <span>Terracota (Principal)</span>
+            </div>
+            <div class="monogram-item">
+              <img src="logos/una-monogram-dark.svg" alt="Monograma UNA Espresso" width="76" height="76">
+              <span>Espresso Quente</span>
+            </div>
+            <div class="monogram-item">
+              <img src="logos/una-monogram-light.svg" alt="Monograma UNA Claro" width="76" height="76">
+              <span>Claro (Impressão A4)</span>
+            </div>
+            <div style="flex: 1; min-inline-size: 240px; padding-inline-start: 12px;">
+              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                <strong>Área de respiro:</strong> mantenha pelo menos <code>0.5×</code> a altura do monograma livre ao redor da marca. <strong>Tamanho mínimo:</strong> <code>20px</code> (monograma) e <code>130px</code> (lockup horizontal).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. PALETA DE CORES -->
+    <section id="cores" class="board-section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">02 / Sistema de Cores</p>
+            <h2 class="section-title">Creme, Terracota &amp; Sálvia</h2>
+            <p class="section-desc">
+              Paleta <strong>Light-First (~85% superfícies claras quentes / ~15% espresso de contraste)</strong> calibrada para leitura confortável e contraste WCAG AA. Clique em qualquer cartão para copiar o HEX.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px 22px;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600;">
+            <span>~85% Superfícies Claras Quentes (#FAF7F2, #FFFFFF, #F2ECE3)</span>
+            <span>~15% Espresso (#1C1917)</span>
+          </div>
+          <div class="ratio-bar" role="img" aria-label="Proporção de superfícies: 85% claro quente e 15% escuro espresso">
+            <div class="ratio-light"></div>
+            <div class="ratio-dark"></div>
+          </div>
+          <p class="micro">Aposte no Creme Quente e Branco como base. Use o Espresso apenas para ancorar o rodapé ou destacar citações pontuais.</p>
+        </div>
+
+        <h3 class="swatch-group-title">Superfícies &amp; Bordas</h3>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-hex="#FAF7F2">
+            <span class="swatch-chip" style="background: #FAF7F2; color: #1F1D1A;"><span>#FAF7F2</span><span>Copiar</span></span>
+            <span class="swatch-name">Creme Quente</span>
+            <span class="swatch-token">--bg-canvas</span>
+            <span class="swatch-role">Fundo principal do site, carrosséis e slides 16:9.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#FFFFFF">
+            <span class="swatch-chip" style="background: #FFFFFF; color: #1F1D1A;"><span>#FFFFFF</span><span>Copiar</span></span>
+            <span class="swatch-name">Branco Quente</span>
+            <span class="swatch-token">--bg-surface</span>
+            <span class="swatch-role">Cards elevados, formulários e apostilas A4.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#F2ECE3">
+            <span class="swatch-chip" style="background: #F2ECE3; color: #1F1D1A;"><span>#F2ECE3</span><span>Copiar</span></span>
+            <span class="swatch-name">Linho Suave</span>
+            <span class="swatch-token">--bg-linen</span>
+            <span class="swatch-role">Depoimentos, blocos secundários e warm-ups.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#1C1917">
+            <span class="swatch-chip" style="background: #1C1917; color: #FAF7F2;"><span>#1C1917</span><span>Copiar</span></span>
+            <span class="swatch-name">Espresso Quente</span>
+            <span class="swatch-token">--bg-espresso</span>
+            <span class="swatch-role">Contraste pontual (~15%): rodapé e quote cards.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#E5DDD2">
+            <span class="swatch-chip" style="background: #E5DDD2; color: #1F1D1A;"><span>#E5DDD2</span><span>Copiar</span></span>
+            <span class="swatch-name">Borda Areia</span>
+            <span class="swatch-token">--border-subtle</span>
+            <span class="swatch-role">Divisórias 1px, contornos de cards e tabelas.</span>
+          </button>
+        </div>
+
+        <h3 class="swatch-group-title">Tintas &amp; Acentos da Marca</h3>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-hex="#1F1D1A">
+            <span class="swatch-chip" style="background: #1F1D1A; color: #FAF7F2;"><span>#1F1D1A</span><span>15.6:1</span></span>
+            <span class="swatch-name">Carvão Quente</span>
+            <span class="swatch-token">--ink-primary</span>
+            <span class="swatch-role">Títulos, texto principal e ícones em fundo claro.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#5C554D">
+            <span class="swatch-chip" style="background: #5C554D; color: #FAF7F2;"><span>#5C554D</span><span>6.7:1</span></span>
+            <span class="swatch-name">Sépia Suave</span>
+            <span class="swatch-token">--ink-secondary</span>
+            <span class="swatch-role">Subtítulos, descrições e textos de apoio.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#C85A44">
+            <span class="swatch-chip" style="background: #C85A44; color: #FAF7F2;"><span>#C85A44</span><span>Primária</span></span>
+            <span class="swatch-name">Terracota UNA</span>
+            <span class="swatch-token">--accent-terracotta</span>
+            <span class="swatch-role">Botões principais, ponto do logo e destaques.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#B04A36">
+            <span class="swatch-chip" style="background: #B04A36; color: #FAF7F2;"><span>#B04A36</span><span>4.8:1 AA</span></span>
+            <span class="swatch-name">Terracota Intenso</span>
+            <span class="swatch-token">--accent-terracotta-hover</span>
+            <span class="swatch-role">Hover de CTAs e links de texto sobre creme.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#5E7146">
+            <span class="swatch-chip" style="background: #5E7146; color: #FAF7F2;"><span>#5E7146</span><span>5.1:1 AA</span></span>
+            <span class="swatch-name">Verde Sálvia</span>
+            <span class="swatch-token">--accent-sage</span>
+            <span class="swatch-role">Badges CEFR, selos pedagógicos e destaques calmos.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#E7EDE0">
+            <span class="swatch-chip" style="background: #E7EDE0; color: #3A4929;"><span>#E7EDE0</span><span>Suave</span></span>
+            <span class="swatch-name">Sálvia Lavado</span>
+            <span class="swatch-token">--accent-sage-soft</span>
+            <span class="swatch-role">Fundo de pills CEFR e caixas de vocabulário.</span>
+          </button>
+        </div>
+
+        <h3 class="swatch-group-title">Cores Semânticas (Feedback &amp; Correção)</h3>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-hex="#2F7D4E">
+            <span class="swatch-chip" style="background: #2F7D4E; color: #FFFFFF;"><span>#2F7D4E</span><span>Sucesso</span></span>
+            <span class="swatch-name">Folha</span>
+            <span class="swatch-token">--semantic-success</span>
+            <span class="swatch-role">Confirmação de agendamento e acertos.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#B46D1B">
+            <span class="swatch-chip" style="background: #B46D1B; color: #FFFFFF;"><span>#B46D1B</span><span>Atenção</span></span>
+            <span class="swatch-name">Ocre</span>
+            <span class="swatch-token">--semantic-warn</span>
+            <span class="swatch-role">Falsos cognatos e notas de pronúncia.</span>
+          </button>
+          <button type="button" class="swatch-btn" data-hex="#B93838">
+            <span class="swatch-chip" style="background: #B93838; color: #FFFFFF;"><span>#B93838</span><span>Erro</span></span>
+            <span class="swatch-name">Carmim Suave</span>
+            <span class="swatch-token">--semantic-error</span>
+            <span class="swatch-role">Validação de formulário e "como evitar".</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TIPOGRAFIA -->
+    <section id="tipografia" class="board-section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">03 / Tipografia</p>
+            <h2 class="section-title">Bricolage Grotesque + Inter</h2>
+            <p class="section-desc">
+              Títulos expressivos e acolhedores em <em>Sentence case</em> combinados com leitura impecável em tela, carrosséis e apostilas impressas.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Hero / Capa</strong>
+              Bricolage Grotesque (800)<br>clamp(2.25rem, 4.5vw, 3.5rem)
+            </div>
+            <p style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em;">
+              Fale inglês na vida real, sem travar.
+            </p>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>H2 / Seção</strong>
+              Bricolage Grotesque (700)<br>clamp(1.65rem, 3vw, 2.25rem)
+            </div>
+            <p style="font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.15;">
+              Aulas ao vivo e sob medida para a sua rotina
+            </p>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>H3 / Card</strong>
+              Bricolage Grotesque (700)<br>1.35rem, line-height 1.2
+            </div>
+            <p style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;">
+              Conversação na Prática: <span lang="en" style="color: var(--accent-terracotta-hover);">Real-life English</span>
+            </p>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Corpo / UI</strong>
+              Inter (400 / 500)<br>1rem (16px), line-height 1.6
+            </div>
+            <p style="max-inline-size: 62ch; color: var(--ink-secondary);">
+              Na UNA inglês online, cada aula é pensada para o que você realmente precisa falar, de uma reunião internacional a uma conversa espontânea de viagem. Errar faz parte do processo, e você pratica em um ambiente seguro.
+            </p>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Micro / Etiquetas</strong>
+              Inter (600), Uppercase<br>0.75rem (12px), tracking +0.08em
+            </div>
+            <div class="row-wrap">
+              <span class="pill pill-sage">A1 (Iniciante)</span>
+              <span class="pill pill-sage">B1 (Intermediário)</span>
+              <span class="pill pill-sage">C1 (Avançado)</span>
+              <span class="pill pill-terracotta" lang="en">ONE, TWO, THREE: SPEAK!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. KIT DE INTERFACE WEB -->
+    <section id="web-ui" class="board-section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">04 / Kit de Interface Web</p>
+            <h2 class="section-title">Componentes do Site (Next.js)</h2>
+            <p class="section-desc">
+              Botões em pílula, cards táteis com borda Areia, badges CEFR em Sálvia Lavado e formulário de aula experimental sem atrito.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-block-end: 20px;">
+          <span class="caption-label">Botões &amp; Badges CEFR</span>
+          <div class="row-wrap" style="margin-block-end: 16px;">
+            <button type="button" class="btn btn-primary" id="open-demo-dialog">Agendar aula experimental</button>
+            <button type="button" class="btn btn-secondary">Conhecer metodologia</button>
+            <button type="button" class="btn btn-ghost">Falar no WhatsApp →</button>
+          </div>
+          <div class="row-wrap">
+            <span class="pill pill-sage">A1 / A2</span>
+            <span class="pill pill-sage">B1 / B2</span>
+            <span class="pill pill-sage">C1 / C2</span>
+            <span class="pill pill-terracotta">Aulas 1:1 ao vivo</span>
+            <span class="pill pill-linen">Plano sob medida</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Card de Programa -->
+          <article class="program-card">
+            <div class="program-media">
+              <img src="../public/bruna_head_shot.jpeg" alt="Professora Bruna Tioma sorrindo em ambiente natural">
+            </div>
+            <div class="program-body">
+              <div class="row-wrap">
+                <span class="pill pill-sage">B1 – C1</span>
+                <span class="micro">1:1 ou dupla</span>
+              </div>
+              <h3 style="font-size: 1.25rem; font-weight: 700;">Conversação na Prática</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                Destrave a fala desde a primeira aula com temas atuais, pronúncia natural e feedback acolhedor.
+              </p>
+              <a href="#web-ui" class="btn btn-ghost" style="align-self: flex-start; padding-inline: 0; margin-block-start: 4px;">
+                Quero saber mais →
+              </a>
+            </div>
+          </article>
+
+          <!-- Card de Depoimento -->
+          <div class="stack-md">
+            <figure class="card-linen" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+              <div>
+                <span aria-hidden="true" style="font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--accent-terracotta);">“</span>
+                <blockquote style="font-size: 0.95rem; color: var(--ink-primary); margin-block-start: 4px;">
+                  Eu entendia tudo lendo, mas travava nas reuniões em inglês. Em poucos meses com a Bruna na UNA, fiz minha primeira apresentação para o time global com tranquilidade.
+                </blockquote>
+              </div>
+              <figcaption style="display: flex; align-items: center; justify-content: space-between; gap: 10px; border-block-start: 1px solid var(--border-subtle); padding-block-start: 12px;">
+                <div>
+                  <strong style="display: block; font-size: 0.88rem;">Marina Costa</strong>
+                  <span class="micro">Engenheira de Software, São Paulo</span>
+                </div>
+                <span class="pill pill-sage">Nível B2</span>
+              </figcaption>
+            </figure>
+
+            <div class="card" style="padding: 18px 20px;">
+              <p class="caption-label" style="margin-block-end: 6px;">Alertas sem depender só de cor</p>
+              <div class="stack-sm" style="font-size: 0.84rem;">
+                <div style="display: flex; gap: 8px; align-items: center; color: var(--semantic-success);">
+                  <span aria-hidden="true">✓</span><span><strong>Agendado:</strong> sua aula experimental está confirmada.</span>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; color: var(--semantic-warn);">
+                  <span aria-hidden="true">!</span><span><strong>Atenção:</strong> <span lang="en"><em>actually</em></span> significa "na verdade", não "atualmente".</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário Preview -->
+          <div class="card">
+            <span class="pill pill-terracotta" style="margin-block-end: 10px;">Aula experimental gratuita</span>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-block-end: 14px;">Vamos conversar?</h3>
+            <form id="inline-demo-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="demo-nome">Seu nome</label>
+                <input class="field-input" id="demo-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Mariana Silva" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="demo-contato">WhatsApp ou e-mail</label>
+                <span class="field-hint" id="demo-contato-hint">Retornamos em até 24h úteis.</span>
+                <input class="field-input" id="demo-contato" name="contato" type="text" autocomplete="email" aria-describedby="demo-contato-hint" placeholder="(11) 99999-9999" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="demo-objetivo">Objetivo principal</label>
+                <select class="field-input" id="demo-objetivo" name="objetivo">
+                  <option>Conversação na Prática</option>
+                  <option>Inglês para Carreira</option>
+                  <option>Viagens &amp; Exames</option>
+                  <option>Quero uma avaliação primeiro</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="inline-size: 100%;">Quero minha aula experimental</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. TEMPLATES DE INSTAGRAM -->
+    <section id="instagram" class="board-section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">05 / Redes Sociais</p>
+            <h2 class="section-title">Templates de Instagram (4:5 e 9:16)</h2>
+            <p class="section-desc">
+              Visual respirado e reconhecível no feed: carrosséis educativos em Creme Quente e capas de Reels com fotografia natural da Bruna.
+            </p>
+          </div>
+        </div>
+
+        <div class="social-grid">
+          <!-- Carrossel Capa 4:5 -->
+          <div>
+            <p class="caption-label">Carrossel 4:5: Capa (1080×1350)</p>
+            <div class="ig-frame ig-4x5">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="pill pill-sage">Inglês na Prática</span>
+                <span class="micro" style="font-weight: 600;">01 / 06</span>
+              </div>
+
+              <div>
+                <h3 style="font-size: clamp(1.6rem, 2.5vw, 2.05rem); font-weight: 800; line-height: 1.08;">
+                  5 formas naturais de dizer <span style="color: var(--accent-terracotta);" lang="en">“concordo”</span> em reuniões.
+                </h3>
+                <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-block-start: 12px;">
+                  Vá além do <span lang="en"><em>"I agree"</em></span> com expressões usadas no dia a dia real.
+                </p>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; border-block-start: 1px solid var(--border-subtle); padding-block-start: 14px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600;">
+                  <img src="logos/una-monogram-terracotta.svg" alt="" width="24" height="24">
+                  @unainglesonline
+                </span>
+                <span class="micro" style="font-weight: 600; color: var(--accent-terracotta-hover);">Arraste →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carrossel Slide Interno 4:5 -->
+          <div>
+            <p class="caption-label">Carrossel 4:5: Slide de Dica</p>
+            <div class="ig-frame ig-4x5">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="pill pill-linen">Dica #02</span>
+                <span class="micro" style="font-weight: 600;">03 / 06</span>
+              </div>
+
+              <div class="stack-sm" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px;">
+                <div class="tip-box tip-avoid">
+                  <strong style="display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;">✕ Em vez de soar robótico</strong>
+                  <span lang="en">“I totally agree with your point.”</span>
+                </div>
+                <div class="tip-box tip-good">
+                  <strong style="display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;">✓ Diga assim na prática</strong>
+                  <span lang="en"><strong>“That makes total sense.”</strong></span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-block-start: 2px;">
+                  <strong>Quando usar:</strong> ótimo para validar uma ideia em chamadas de trabalho sem soar formal demais.
+                </p>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; border-block-start: 1px solid var(--border-subtle); padding-block-start: 14px;">
+                <span class="micro" style="font-weight: 600;">@unainglesonline</span>
+                <span class="micro">Salve para praticar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reels Cover 9:16 -->
+          <div>
+            <p class="caption-label">Reels / Stories 9:16 (1080×1920)</p>
+            <div class="ig-frame ig-9x16">
+              <img class="ig-reels-bg" src="../public/bruna_head_shot.jpeg" alt="Professora Bruna Tioma em capa de Reels da UNA">
+              <div class="ig-reels-scrim" aria-hidden="true"></div>
+              <div class="ig-reels-content">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <img src="logos/una-monogram-terracotta.svg" alt="" width="28" height="28">
+                  <span class="pill pill-dark" lang="en">Speak with confidence</span>
+                </div>
+
+                <div>
+                  <span class="pill" style="background: var(--accent-terracotta); color: #FAF7F2; margin-block-end: 10px;">Pronúncia real</span>
+                  <h3 style="font-size: 1.45rem; font-weight: 800; line-height: 1.12; color: #FAF7F2;">
+                    Como destravar o <span lang="en">“TH”</span> sem complicação
+                  </h3>
+                  <p style="font-size: 0.78rem; color: var(--ink-on-dark-muted); margin-block-start: 8px;">
+                    com Bruna Tioma (@unainglesonline)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. MATERIAIS DO ALUNO -->
+    <section id="materiais" class="board-section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">06 / Materiais do Aluno</p>
+            <h2 class="section-title">Apostila A4 (PDF) &amp; Slide de Aula (16:9)</h2>
+            <p class="section-desc">
+              Experiência de estúdio também dentro da aula: apostila A4 limpa e econômica para impressão e slide 16:9 em Creme Quente com área livre para a câmera.
+            </p>
+          </div>
+        </div>
+
+        <div class="materials-grid">
+          <!-- Apostila A4 -->
+          <div>
+            <p class="caption-label">Worksheet A4 (Econômico para Impressão)</p>
+            <div class="a4-sheet">
+              <div style="display: flex; justify-content: space-between; align-items: center; border-block-end: 1px solid var(--border-subtle); padding-block-end: 12px;">
+                <img src="logos/una-lockup-light.svg" alt="UNA inglês online" width="142" height="34">
+                <div style="text-align: end;">
+                  <span class="pill pill-sage">B1 / Conversação</span>
+                  <span class="micro" style="display: block; margin-block-start: 4px;">Aula 04: Small Talk</span>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px;">
+                <strong style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-terracotta-hover);" lang="en">1. Warm-up: Conversation Starter</strong>
+                <p style="font-size: 0.84rem; margin-block-start: 4px;" lang="en">
+                  How do you usually break the ice before an online meeting with someone new?
+                </p>
+              </div>
+
+              <div>
+                <strong style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); display: block; margin-block-end: 6px;" lang="en">2. Key Expressions</strong>
+                <table class="a4-table">
+                  <caption style="position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;">Expressões-chave da aula</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Expression</th>
+                      <th scope="col">Uso real</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong lang="en">Catch up</strong></td>
+                      <td>Colocar o papo em dia</td>
+                    </tr>
+                    <tr>
+                      <td><strong lang="en">Touch base</strong></td>
+                      <td>Fazer um alinhamento rápido</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div>
+                <strong style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); display: block; margin-block-end: 4px;" lang="en">3. Your Turn (Notes)</strong>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--ink-muted); border-block-start: 1px solid var(--border-subtle); padding-block-start: 10px;">
+                <span>UNA inglês online (por Bruna Tioma)</span>
+                <span>unainglesonline.com.br</span>
+                <span>Pág. 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 16:9 -->
+          <div>
+            <p class="caption-label">Slide de Aula Ao Vivo: 16:9 (1920×1080)</p>
+            <div class="slide-16x9">
+              <div class="camera-safe-box" aria-label="Área reservada para câmera na videochamada">
+                Zona livre<br>Câmera Meet/Zoom
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="logos/una-monogram-terracotta.svg" alt="" width="28" height="28">
+                <span class="pill pill-sage" lang="en">Lesson 04: Speaking Practice</span>
+              </div>
+
+              <div style="max-inline-size: 74%;">
+                <h3 style="font-size: clamp(1.35rem, 2.3vw, 1.85rem); font-weight: 800; line-height: 1.12;" lang="en">
+                  Making your ideas sound <span style="color: var(--accent-terracotta);">clear &amp; natural</span>
+                </h3>
+                <div style="margin-block-start: 14px; background: var(--accent-sage-soft); border-radius: 12px; padding: 12px 16px; font-size: 0.88rem; color: #3A4929;">
+                  <strong lang="en">Prompt:</strong> <span lang="en">Tell me about a project you worked on recently using <em>"One thing that worked well was..."</em></span>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-muted);">
+                <span>UNA inglês online (por Bruna Tioma)</span>
+                <span>Slide 03 / 12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. MOVIMENTO & TOM DE VOZ -->
+    <section id="movimento" class="board-section" style="border-block-end: 0;">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">07 / Movimento &amp; Tom de Voz</p>
+            <h2 class="section-title">Soft &amp; Fluid + Voz Acolhedora</h2>
+            <p class="section-desc">
+              Transições calmas (<code>cubic-bezier(0.22, 1, 0.36, 1)</code>, <code>320ms</code> entrada / <code>200ms</code> saída) e comunicação humana sem clichês de cursinho.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-block-end: 14px;">
+              <span class="caption-label" style="margin: 0;">Demonstração de Movimento</span>
+              <button type="button" class="btn btn-secondary" id="toggle-motion-btn" style="min-block-size: 36px; padding: 6px 14px; font-size: 0.82rem;">
+                Testar transição
+              </button>
+            </div>
+            <div class="motion-stage">
+              <div class="motion-demo-card" id="motion-demo-card">
+                <span class="pill pill-sage" style="margin-block-end: 8px;">Soft &amp; Fluid (320ms)</span>
+                <p style="font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;">
+                  Entrada suave com leve elevação de 12px
+                </p>
+                <p class="micro" style="margin-block-start: 4px;">
+                  Respeita automaticamente <code>prefers-reduced-motion: reduce</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack-sm">
+            <span class="caption-label" style="margin: 0;">Guia Rápido de Tom de Voz</span>
+            <div class="tip-box tip-good">
+              <strong style="display: block; font-size: 0.76rem; text-transform: uppercase;">✓ Jeito UNA</strong>
+              “Destrave sua conversa no seu ritmo, com aulas ao vivo sob medida para o seu objetivo.”
+            </div>
+            <div class="tip-box tip-avoid">
+              <strong style="display: block; font-size: 0.76rem; text-transform: uppercase;">✕ Evitar</strong>
+              “FIQUE FLUENTE EM 90 DIAS COM MÉTODO SECRETO! ÚLTIMAS VAGAS!!”
+            </div>
+            <p class="micro">
+              Sempre em PT-BR acolhedor ("você"), usando expressões em inglês apenas como toque inspirador e contextual.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <img src="logos/una-lockup-dark.svg" alt="UNA inglês online" width="160" height="38">
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.84rem; color: var(--ink-on-dark-muted);">
+        <span>UNA inglês online (por Bruna Tioma)</span>
+        <code>@unainglesonline</code>
+        <code>unainglesonline.com.br</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Dialog Preview -->
+  <dialog id="una-demo-dialog" class="una-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-block-end: 16px;">
+        <div>
+          <span class="pill pill-sage">Aula experimental gratuita</span>
+          <h2 id="dialog-title" style="font-size: 1.4rem; font-weight: 800; margin-block-start: 8px;">Agende com a UNA</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" id="close-demo-dialog" aria-label="Fechar janela" style="min-block-size: 36px; padding: 4px 12px;">✕</button>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--ink-secondary); margin-block-end: 18px;">
+        Exemplo de <code>&lt;dialog&gt;</code> nativo da plataforma web com foco gerenciado automaticamente, backdrop quente e fechamento por <kbd>Esc</kbd>.
+      </p>
+      <div class="row-wrap" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" id="cancel-demo-dialog">Fechar</button>
+        <button type="button" class="btn btn-primary" id="confirm-demo-dialog">Confirmar prévia</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function announce(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("is-visible");
+      }, 2200);
+    }
+
+    // Copiar HEX ao clicar nas cores
+    document.querySelectorAll(".swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const hex = btn.dataset.hex;
+        try {
+          await navigator.clipboard.writeText(hex);
+          announce(`Cor ${hex} copiada!`);
+        } catch {
+          announce(`Código da cor: ${hex}`);
+        }
+      });
+    });
+
+    // Demonstração de movimento Soft & Fluid
+    const motionBtn = document.getElementById("toggle-motion-btn");
+    const motionCard = document.getElementById("motion-demo-card");
+    motionBtn.addEventListener("click", () => {
+      motionCard.classList.add("is-hidden");
+      setTimeout(() => {
+        motionCard.classList.remove("is-hidden");
+      }, 260);
+    });
+
+    // Formulário inline demo
+    document.getElementById("inline-demo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!e.currentTarget.reportValidity()) return;
+      announce("Prévia enviada! Assim a aluna recebe confirmação imediata.");
+      e.currentTarget.reset();
+    });
+
+    // Native <dialog> preview
+    const dialog = document.getElementById("una-demo-dialog");
+    document.getElementById("open-demo-dialog").addEventListener("click", () => dialog.showModal());
+    document.getElementById("close-demo-dialog").addEventListener("click", () => dialog.close());
+    document.getElementById("cancel-demo-dialog").addEventListener("click", () => dialog.close());
+    document.getElementById("confirm-demo-dialog").addEventListener("click", () => {
+      dialog.close();
+      announce("Prévia de agendamento confirmada!");
+    });
+    dialog.addEventListener("click", (e) => {
+      const rect = dialog.getBoundingClientRect();
+      const outside =
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom;
+      if (outside) dialog.close();
+    });
+  </script>
+</body>
+</html>
