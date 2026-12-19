@@ -160,9 +160,10 @@ export function LandingPage() {
                 <h1
                   id="conteudo-principal"
                   tabIndex={-1}
-                  className="font-display mt-5 text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] text-[#1F1D1A] sm:text-5xl lg:text-[3.65rem]"
+                  className="font-display mt-5 text-4xl font-extrabold leading-[1.06] tracking-tight text-[#1F1D1A] sm:text-5xl lg:text-[3.65rem]"
                 >
                   Inglês real,{" "}
+                  <br />
                   <span className="text-[#C85A44]">com confiança.</span>
                 </h1>
 
