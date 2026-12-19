@@ -109,14 +109,6 @@ export function ReviewsCarousel() {
             Quem já faz aula na UNA
           </h2>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setPaused((prev) => !prev)}
-          className="inline-flex min-h-9 items-center justify-center rounded-full border border-[#CFC3B4] bg-white px-4 py-1.5 text-xs font-semibold text-[#1F1D1A] transition hover:bg-[#FAF7F2] cursor-pointer"
-        >
-          {paused ? "Retomar rotação" : "Pausar rotação"}
-        </button>
       </div>
 
       <div className="reviews-marquee-viewport px-6 sm:px-0">

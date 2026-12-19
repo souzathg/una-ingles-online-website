@@ -25,7 +25,7 @@ const PROGRAMS: ProgramCard[] = [
   {
     id: "conversacao",
     level: "A2 – C1",
-    format: "1:1 ou dupla",
+    format: "Aulas individuais",
     title: "Conversação na Prática",
     whatsappKey: "conversacao",
     description:
@@ -184,7 +184,7 @@ export function LandingPage() {
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C85A44] px-7 py-3 text-sm font-semibold text-[#FAF7F2] shadow-[0_8px_24px_rgba(200,90,68,0.22)] transition hover:-translate-y-0.5 hover:bg-[#B04A36]"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
-                    Agendar aula pelo WhatsApp
+                    Agendar aula experimental pelo WhatsApp
                   </a>
 
                   <a
