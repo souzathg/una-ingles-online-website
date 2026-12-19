@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -8,7 +8,7 @@ const bricolageGrotesque = Bricolage_Grotesque({
   weight: ["600", "700", "800"],
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${bricolageGrotesque.variable} ${inter.variable} scroll-smooth antialiased`}
+      className={`${bricolageGrotesque.variable} ${dmSans.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#FAF7F2] text-[#1F1D1A] font-sans selection:bg-[#F9EBE7] selection:text-[#1F1D1A]">
         {children}

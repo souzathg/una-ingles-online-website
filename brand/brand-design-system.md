@@ -57,19 +57,19 @@ A paleta substitui contrastes frios de preto/branco puros por **creme quente, li
 
 ---
 
-## 3. Tipografia (`Bricolage Grotesque` + `Inter`)
+## 3. Tipografia (`Bricolage Grotesque` + `DM Sans`)
 
 Ambas as fontes são gratuitas no Google Fonts e fáceis de usar no Next.js (`next/font/google`), Canva, Google Slides e documentos PDF.
 
 | Papel | Família | Pesos | Uso & Estilo |
 | :--- | :--- | :--- | :--- |
 | **Display & Títulos** | `Bricolage Grotesque` | `600` SemiBold, `700` Bold, `800` ExtraBold | Wordmark `UNA`, títulos de seção, headlines de hero, capas de carrossel e títulos de slides. |
-| **UI, Corpo & Materiais** | `Inter` | `400` Regular, `500` Medium, `600` SemiBold, `700` Bold | Parágrafos, botões, formulários, legendas de Instagram, exercícios em apostilas A4 e metadados. |
+| **UI, Corpo & Materiais** | `DM Sans` | `400` Regular, `500` Medium, `600` SemiBold, `700` Bold | Parágrafos, botões, formulários, legendas de Instagram, exercícios em apostilas A4 e metadados. |
 
 ### Regras de Caixa & Ritmo
 - **Prefira *Sentence case* (frase normal):** Evite blocos longos em `CAIXA ALTA`. Reserve `uppercase` apenas para o wordmark `UNA`, micro-etiquetas (`11–12px`, `letter-spacing: 0.08em`) e códigos CEFR (`B1`, `C1`).
 - **Tracking:** Títulos em `Bricolage Grotesque` usam tracking levemente fechado (`-0.02em` a `-0.03em`) e entrelinha firme (`1.08–1.18`).
-- **Leitura confortável:** Corpo em `Inter` sempre com `line-height` entre `1.55` e `1.65` e largura máxima de `62–68` caracteres por linha.
+- **Leitura confortável:** Corpo em `DM Sans` sempre com `line-height` entre `1.55` e `1.65` e largura máxima de `62–68` caracteres por linha.
 
 ### Escala Tipográfica por Canal
 
@@ -144,11 +144,11 @@ Todos os componentes web seguem bordas suaves, superfícies táteis e contraste 
   - `--shadow-float: 0 20px 48px rgba(31, 29, 26, 0.12)` (modais e popovers)
 
 ### Anatomia dos Componentes Principais
-1. **Botão Primário:** Pill (`999px`), fundo `--accent-terracotta` (`#C85A44`), texto `#FAF7F2` (`Inter 600`, `14–15px`), hover `#B04A36` com leve elevação (`translateY(-1px)`).
+1. **Botão Primário:** Pill (`999px`), fundo `--accent-terracotta` (`#C85A44`), texto `#FAF7F2` (`DM Sans 600`, `14–15px`), hover `#B04A36` com leve elevação (`translateY(-1px)`).
 2. **Botão Secundário:** Pill transparente com borda `1.5px solid #CFC3B4`, texto `#1F1D1A`, hover fundo `--bg-linen` (`#F2ECE3`).
-3. **Badges de Nível CEFR (`A1–C2`):** Pill compacto em `--accent-sage-soft` (`#E7EDE0`) com texto `--accent-sage` (`#5E7146`, `Inter 600`, `12px`).
-4. **Card de Programa:** Fundo `#FFFFFF`, borda `1px solid #E5DDD2`, `radius: 20px`, imagem `4:3` arredondada no topo, tag sálvia, título em `Bricolage Grotesque 700` e descrição curta em `Inter`.
-5. **Card de Depoimento:** Fundo `#F2ECE3` (Linho), aspas sutis em terracota, relato natural do aluno em `Inter`, nome e contexto (ex.: *"Marina, Engenheira de Software (B2)"*).
+3. **Badges de Nível CEFR (`A1–C2`):** Pill compacto em `--accent-sage-soft` (`#E7EDE0`) com texto `--accent-sage` (`#5E7146`, `DM Sans 600`, `12px`).
+4. **Card de Programa:** Fundo `#FFFFFF`, borda `1px solid #E5DDD2`, `radius: 20px`, imagem `4:3` arredondada no topo, tag sálvia, título em `Bricolage Grotesque 700` e descrição curta em `DM Sans`.
+5. **Card de Depoimento:** Fundo `#F2ECE3` (Linho), aspas sutis em terracota, relato natural do aluno em `DM Sans`, nome e contexto (ex.: *"Marina, Engenheira de Software (B2)"*).
 6. **Formulário / Modal de Aula Experimental:** Fundo `#FFFFFF`, borda `#E5DDD2`, inputs com fundo `#FAF7F2` e foco `2px solid #C85A44`, CTA direto sem burocracia.
 
 ---
